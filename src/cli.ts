@@ -12,12 +12,15 @@
 
 import {
   type Corpus,
+  type ExpandedCorpus,
   loadCorpus,
+  loadExpandedCorpus,
   findEmployee,
   skillById,
 } from "./corpus.js";
 import { detectConfig } from "./llm.js";
 import { type InferredSkill, inferSkills } from "./inference.js";
+import { inferSoftSkills } from "./soft-skills.js";
 import {
   type Scores,
   scoreAgainstReference,
@@ -106,18 +109,32 @@ async function main(): Promise<void> {
   const config = detectConfig(false);
   log("init", `mode=${config.mode} model=${config.modelId}`);
 
-  const corpus = await loadCorpus();
-  log(
-    "init",
-    `corpus loaded: ${corpus.employees.length} employees, ${corpus.skills.length} skills, ${corpus.reference.length} reference ratings`,
-  );
+  if (args.softSkills) {
+    const expanded = await loadExpandedCorpus();
+    log(
+      "init",
+      `expanded corpus: ${expanded.employees.length} employees, ${expanded.chat.length} chat rows, ${expanded.narratives.length} narratives`,
+    );
+    if (args.employee) {
+      await runSoftSkillsSingle(args.employee, expanded, config);
+    } else {
+      await runSoftSkillsReferenceSet(expanded, config);
+    }
+    return;
+  }
 
-  if (args.softSkills || args.feedbackLoop) {
+  if (args.feedbackLoop) {
     log(
       "init",
       "this stage lands in a later commit; falling back to E1 for now",
     );
   }
+
+  const corpus = await loadCorpus();
+  log(
+    "init",
+    `corpus loaded: ${corpus.employees.length} employees, ${corpus.skills.length} skills, ${corpus.reference.length} reference ratings`,
+  );
 
   if (args.employee) {
     await runSingleEmployee(args.employee, corpus, config);
@@ -205,6 +222,62 @@ async function runReferenceSet(
   log(
     "e1",
     `lift over self-report baseline: F1 ${(overall.f1 - baselineOverall.f1).toFixed(3)} (P ${(overall.precision - baselineOverall.precision).toFixed(3)}, R ${(overall.recall - baselineOverall.recall).toFixed(3)})`,
+  );
+}
+
+async function runSoftSkillsSingle(
+  employeeId: string,
+  corpus: ExpandedCorpus,
+  config: ReturnType<typeof detectConfig>,
+): Promise<void> {
+  const employee = findEmployee(corpus, employeeId);
+  log("e9", `inferring soft-skills for ${employee.name} (${employee.id})`);
+  const inferred = await inferSoftSkills(employee.id, corpus, config);
+  log("e9", `produced ${inferred.length} skill row(s) (incl. base + soft)`);
+  printInferred(corpus, inferred);
+
+  const refForEmp = corpus.reference.filter((r) => r.employeeId === employee.id);
+  if (refForEmp.length > 0) {
+    const scores = scoreAgainstReference(inferred, refForEmp, corpus.skills);
+    log("e9", `scores: ${formatScores(scores)}`);
+  }
+}
+
+async function runSoftSkillsReferenceSet(
+  corpus: ExpandedCorpus,
+  config: ReturnType<typeof detectConfig>,
+): Promise<void> {
+  const employeeIds = Array.from(
+    new Set(corpus.reference.map((r) => r.employeeId)),
+  );
+  log("e9", `running soft-skills inference across ${employeeIds.length} reference employee(s)`);
+
+  const allE9: InferredSkill[] = [];
+  const allE1: InferredSkill[] = [];
+
+  for (const id of employeeIds) {
+    const e9 = await inferSoftSkills(id, corpus, config);
+    const e1 = await inferSkills(id, corpus, config);
+    allE9.push(...e9);
+    allE1.push(...e1);
+    const refEmp = corpus.reference.filter((r) => r.employeeId === id);
+    const e9Scores = scoreAgainstReference(e9, refEmp, corpus.skills);
+    const e1Scores = scoreAgainstReference(e1, refEmp, corpus.skills);
+    log(
+      "e9",
+      `${id}: E9 F1=${e9Scores.f1.toFixed(3)} (soft F1=${e9Scores.perCategory.soft.f1.toFixed(3)}) vs E1 F1=${e1Scores.f1.toFixed(3)} (soft F1=${e1Scores.perCategory.soft.f1.toFixed(3)})`,
+    );
+  }
+
+  const e9Overall = scoreAgainstReference(allE9, corpus.reference, corpus.skills);
+  const e1Overall = scoreAgainstReference(allE1, corpus.reference, corpus.skills);
+  log("e9", "");
+  log("e9", `overall E9: ${formatScores(e9Overall)}`);
+  log("e9", `overall E1: ${formatScores(e1Overall)}`);
+  log(
+    "e9",
+    `soft-skills lift: F1 ${(e9Overall.perCategory.soft.f1 - e1Overall.perCategory.soft.f1).toFixed(3)} ` +
+      `technical-skills change: F1 ${(e9Overall.perCategory.technical.f1 - e1Overall.perCategory.technical.f1).toFixed(3)}`,
   );
 }
 

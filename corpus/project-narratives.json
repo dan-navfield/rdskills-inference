@@ -1,0 +1,97 @@
+{
+  "_comment": "Synthetic project retrospectives with employee-level descriptors.",
+  "narratives": [
+    {
+      "projectId": "prj-01",
+      "retrospective": "Tracker shipped on schedule. The pod stayed cohesive through the migration; clear architectural communication kept blockers small.",
+      "mentions": [
+        { "employeeId": "emp-01", "descriptors": ["dependable", "collaborative"] },
+        { "employeeId": "emp-02", "descriptors": ["leadership", "mentor", "communicator"] },
+        { "employeeId": "emp-03", "descriptors": ["thorough", "design-system-attention"] },
+        { "employeeId": "emp-12", "descriptors": ["fast", "collaborative"] }
+      ]
+    },
+    {
+      "projectId": "prj-02",
+      "retrospective": "Inference v1 closed out with strong technical foundation. Principal-level direction kept scope tight; retro mentions noted high-quality mentoring.",
+      "mentions": [
+        { "employeeId": "emp-04", "descriptors": ["rigorous", "technical-depth"] },
+        { "employeeId": "emp-06", "descriptors": ["leadership", "mentor", "stakeholder-management"] },
+        { "employeeId": "emp-13", "descriptors": ["technical-depth", "modelling-craft"] }
+      ]
+    },
+    {
+      "projectId": "prj-03",
+      "retrospective": "Customer portal delivered to spec. Discovery was strong; user-research notes shaped the IA. Cross-functional pairing between design and frontend drove the visual quality.",
+      "mentions": [
+        { "employeeId": "emp-09", "descriptors": ["empathy", "discovery", "presenting", "collaborative"] },
+        { "employeeId": "emp-03", "descriptors": ["collaborative", "design-system-attention"] },
+        { "employeeId": "emp-01", "descriptors": ["dependable"] },
+        { "employeeId": "emp-10", "descriptors": ["learner"] },
+        { "employeeId": "emp-12", "descriptors": ["dependable"] }
+      ]
+    },
+    {
+      "projectId": "prj-04",
+      "retrospective": "Warehouse migration completed. Tight coordination between data and platform.",
+      "mentions": [
+        { "employeeId": "emp-04", "descriptors": ["technical-depth", "collaborative"] },
+        { "employeeId": "emp-08", "descriptors": ["dependable", "incident-response"] }
+      ]
+    },
+    {
+      "projectId": "prj-05",
+      "retrospective": "Design system v2 launched. Regular pairing with junior designer; weekly product showcases.",
+      "mentions": [
+        { "employeeId": "emp-09", "descriptors": ["mentor", "presenting", "design-system-attention"] },
+        { "employeeId": "emp-03", "descriptors": ["thorough"] },
+        { "employeeId": "emp-14", "descriptors": ["learner"] }
+      ]
+    },
+    {
+      "projectId": "prj-06",
+      "retrospective": "Incident runbook published. On-call coverage stabilised; principal review brought rigour.",
+      "mentions": [
+        { "employeeId": "emp-02", "descriptors": ["leadership", "communicator"] },
+        { "employeeId": "emp-06", "descriptors": ["leadership", "mentor"] },
+        { "employeeId": "emp-08", "descriptors": ["incident-response", "dependable"] }
+      ]
+    },
+    {
+      "projectId": "prj-07",
+      "retrospective": "rdappgenerator landed CA2-E1 evidence. Mentoring thread dense across the pod.",
+      "mentions": [
+        { "employeeId": "emp-02", "descriptors": ["leadership", "mentor"] },
+        { "employeeId": "emp-06", "descriptors": ["leadership", "mentor", "technical-depth"] },
+        { "employeeId": "emp-12", "descriptors": ["dependable"] }
+      ]
+    },
+    {
+      "projectId": "prj-08",
+      "retrospective": "Pricing engine API ready for client. Junior shipped with steady mentor support.",
+      "mentions": [
+        { "employeeId": "emp-05", "descriptors": ["learner"] },
+        { "employeeId": "emp-07", "descriptors": ["dependable", "thorough"] },
+        { "employeeId": "emp-12", "descriptors": ["dependable", "mentor"] }
+      ]
+    },
+    {
+      "projectId": "prj-09",
+      "retrospective": "Feature store iteration steady; principal architecture review unblocked the schema choice.",
+      "mentions": [
+        { "employeeId": "emp-04", "descriptors": ["technical-depth"] },
+        { "employeeId": "emp-13", "descriptors": ["technical-depth"] },
+        { "employeeId": "emp-06", "descriptors": ["leadership", "mentor"] }
+      ]
+    },
+    {
+      "projectId": "prj-10",
+      "retrospective": "Onboarding revamp delivered with strong empathy work and EM-led alignment.",
+      "mentions": [
+        { "employeeId": "emp-09", "descriptors": ["empathy", "discovery"] },
+        { "employeeId": "emp-11", "descriptors": ["leadership", "stakeholder-management", "communicator"] },
+        { "employeeId": "emp-14", "descriptors": ["learner"] }
+      ]
+    }
+  ]
+}

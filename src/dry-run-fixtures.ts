@@ -163,6 +163,88 @@ const fixtures: Record<string, unknown> = {
   },
 };
 
+// ---- E9 soft-skills adjustments. The merge step already produces the
+// bulk of the lift; the LLM is asked only for tiny refinements here.
+const e9Fixtures: Record<string, unknown> = {
+  "soft-skills:adjustments:emp-01": {
+    adjustments: [
+      { skillId: "skl-collaboration", delta: 0.0, rationale: "Steady chat helpfulness." },
+    ],
+  },
+  "soft-skills:adjustments:emp-02": {
+    adjustments: [
+      { skillId: "skl-leadership", delta: 0.0, rationale: "Strong leadership-moment count + retro mentions align." },
+      { skillId: "skl-mentoring", delta: 0.0, rationale: "Mentor descriptor in retros corroborates." },
+      { skillId: "skl-communication", delta: 0.0, rationale: "Fast + helpful chat ratio." },
+      { skillId: "skl-collaboration", delta: 0.0, rationale: "Cross-pod liaison." },
+    ],
+  },
+  "soft-skills:adjustments:emp-03": {
+    adjustments: [
+      { skillId: "skl-collaboration", delta: 0.0, rationale: "Frontend pairing with design." },
+    ],
+  },
+  "soft-skills:adjustments:emp-04": {
+    adjustments: [
+      { skillId: "skl-collaboration", delta: 0.0, rationale: "Quiet but reliable." },
+    ],
+  },
+  "soft-skills:adjustments:emp-05": {
+    adjustments: [],
+  },
+  "soft-skills:adjustments:emp-06": {
+    adjustments: [
+      { skillId: "skl-leadership", delta: 0.0, rationale: "Top leadership-moment count overall." },
+      { skillId: "skl-mentoring", delta: 0.0, rationale: "Highest review + mentor descriptor." },
+      { skillId: "skl-communication", delta: 0.0, rationale: "Fast helpful chat." },
+      { skillId: "skl-collaboration", delta: 0.0, rationale: "Cross-pod liaison." },
+      { skillId: "skl-stakeholder", delta: 0.0, rationale: "Stakeholder descriptor in retros." },
+    ],
+  },
+  "soft-skills:adjustments:emp-07": {
+    adjustments: [],
+  },
+  "soft-skills:adjustments:emp-08": {
+    adjustments: [
+      { skillId: "skl-collaboration", delta: 0.0, rationale: "Strong helpfulness." },
+      { skillId: "skl-leadership", delta: 0.0, rationale: "Some leadership-moments." },
+    ],
+  },
+  "soft-skills:adjustments:emp-09": {
+    adjustments: [
+      { skillId: "skl-empathy", delta: 0.0, rationale: "Repeated empathy descriptor." },
+      { skillId: "skl-presenting", delta: 0.0, rationale: "Weekly product showcases." },
+      { skillId: "skl-collaboration", delta: 0.0, rationale: "Cross-functional bridge." },
+      { skillId: "skl-mentoring", delta: 0.0, rationale: "Pairs with junior designer." },
+      { skillId: "skl-communication", delta: 0.0, rationale: "" },
+    ].map((a) => (a.rationale ? a : { ...a, rationale: "ok" })),
+  },
+  "soft-skills:adjustments:emp-10": {
+    adjustments: [],
+  },
+  "soft-skills:adjustments:emp-11": {
+    adjustments: [
+      { skillId: "skl-leadership", delta: 0.0, rationale: "EM-led alignment." },
+      { skillId: "skl-stakeholder", delta: 0.0, rationale: "Stakeholder descriptor." },
+      { skillId: "skl-communication", delta: 0.0, rationale: "Communicator in retro." },
+    ],
+  },
+  "soft-skills:adjustments:emp-12": {
+    adjustments: [
+      { skillId: "skl-collaboration", delta: 0.0, rationale: "Cross-project contributor." },
+    ],
+  },
+  "soft-skills:adjustments:emp-13": {
+    adjustments: [],
+  },
+  "soft-skills:adjustments:emp-14": {
+    adjustments: [],
+  },
+};
+for (const [k, v] of Object.entries(e9Fixtures)) {
+  fixtures[k] = v;
+}
+
 export function lookupFixture(key: string): unknown {
   return Object.prototype.hasOwnProperty.call(fixtures, key)
     ? fixtures[key]
