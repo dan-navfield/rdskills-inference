@@ -35,6 +35,9 @@ import {
   measureLift,
   type RefinedSkillProfile,
 } from "./feedback-loop.js";
+import { evaluateAll } from "./evaluate.js";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
 
 interface CliArgs {
   employee?: string;
@@ -158,9 +161,53 @@ async function main(): Promise<void> {
     return;
   }
 
-  // No flags -> default to E1 across reference set until commit 5 wires the
-  // combined harness.
-  await runReferenceSet(corpus, config);
+  // No flags -> combined harness (E1 + E9 + E11) and emit one CombinedReport.
+  await runCombinedHarness(args.out, config);
+}
+
+async function runCombinedHarness(
+  outPath: string | undefined,
+  config: ReturnType<typeof detectConfig>,
+): Promise<void> {
+  log("eval", "running combined harness across CA3-E1, CA3-E9, CA3-E11");
+  const report = await evaluateAll({ config });
+  const reportPath = outPath ?? `reports/combined-evaluation.json`;
+  await mkdir(dirname(reportPath), { recursive: true });
+  await writeFile(reportPath, JSON.stringify(report, null, 2), "utf8");
+  log("eval", `report -> ${reportPath}`);
+
+  log(
+    "eval",
+    `baseline:   ${formatExperimentScores(report.experiments.baseline.scores)}`,
+  );
+  log(
+    "eval",
+    `E1:         ${formatExperimentScores(report.experiments.e1.scores)}  (lift over baseline: F1 ${formatDelta(report.experiments.e1.liftOverBaseline.f1)})`,
+  );
+  log(
+    "eval",
+    `E9:         ${formatExperimentScores(report.experiments.e9.scores)}  (lift over E1: F1 ${formatDelta(report.experiments.e9.liftOverE1.f1)}, soft F1 ${formatDelta(report.experiments.e9.perCategoryLiftOverE1.soft.f1)})`,
+  );
+  log(
+    "eval",
+    `E11:        ${formatExperimentScores(report.experiments.e11.scoresAfter)}  (lift over E9: F1 ${formatDelta(report.experiments.e11.liftOverE9.f1)}, process F1 ${formatDelta(report.experiments.e11.perCategoryLiftOverE9.process.f1)})`,
+  );
+  log("eval", "");
+  log("eval", `fairness slices: ${report.fairness.buckets.length} buckets`);
+  for (const b of report.fairness.buckets) {
+    log(
+      "eval",
+      `  ${b.bucket}  (n=${b.employeeIds.length})  F1=${b.scores.f1.toFixed(3)} P=${b.scores.precision.toFixed(3)} R=${b.scores.recall.toFixed(3)}`,
+    );
+  }
+}
+
+function formatExperimentScores(s: {
+  precision: number;
+  recall: number;
+  f1: number;
+}): string {
+  return `P=${s.precision.toFixed(3)} R=${s.recall.toFixed(3)} F1=${s.f1.toFixed(3)}`;
 }
 
 async function runSingleEmployee(

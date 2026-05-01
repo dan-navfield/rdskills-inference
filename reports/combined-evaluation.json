@@ -1,0 +1,352 @@
+{
+  "runId": "ca3-skills-inference-dry-run",
+  "generatedAt": "2026-04-30T13:00:00.000Z",
+  "experiments": {
+    "baseline": {
+      "experimentId": null,
+      "label": "self-report-only baseline",
+      "scores": {
+        "precision": 0.2083,
+        "recall": 0.1163,
+        "f1": 0.1493,
+        "truePositives": 5,
+        "falsePositives": 19,
+        "falseNegatives": 38,
+        "perCategory": {
+          "technical": {
+            "precision": 0.1818,
+            "recall": 0.1111,
+            "f1": 0.1379
+          },
+          "soft": {
+            "precision": 0.2857,
+            "recall": 0.125,
+            "f1": 0.1739
+          },
+          "process": {
+            "precision": 0.1667,
+            "recall": 0.1111,
+            "f1": 0.1333
+          }
+        }
+      }
+    },
+    "e1": {
+      "experimentId": "ee250001-0000-0000-0000-000000000005",
+      "label": "Evidence-based skills inference",
+      "scores": {
+        "precision": 0.8929,
+        "recall": 0.5814,
+        "f1": 0.7042,
+        "truePositives": 25,
+        "falsePositives": 3,
+        "falseNegatives": 18,
+        "perCategory": {
+          "technical": {
+            "precision": 0.9375,
+            "recall": 0.8333,
+            "f1": 0.8824
+          },
+          "soft": {
+            "precision": 0.8,
+            "recall": 0.25,
+            "f1": 0.381
+          },
+          "process": {
+            "precision": 0.8571,
+            "recall": 0.6667,
+            "f1": 0.75
+          }
+        }
+      },
+      "liftOverBaseline": {
+        "f1": 0.5549,
+        "precision": 0.6846,
+        "recall": 0.4651
+      }
+    },
+    "e9": {
+      "experimentId": "ee250001-0000-0000-0000-000000000012",
+      "label": "Soft-skills inference signal study",
+      "scores": {
+        "precision": 0.9459,
+        "recall": 0.814,
+        "f1": 0.875,
+        "truePositives": 35,
+        "falsePositives": 2,
+        "falseNegatives": 8,
+        "perCategory": {
+          "technical": {
+            "precision": 0.9375,
+            "recall": 0.8333,
+            "f1": 0.8824
+          },
+          "soft": {
+            "precision": 1,
+            "recall": 0.875,
+            "f1": 0.9333
+          },
+          "process": {
+            "precision": 0.8571,
+            "recall": 0.6667,
+            "f1": 0.75
+          }
+        }
+      },
+      "liftOverE1": {
+        "f1": 0.1708,
+        "precision": 0.053,
+        "recall": 0.2326
+      },
+      "perCategoryLiftOverE1": {
+        "technical": {
+          "f1": 0
+        },
+        "soft": {
+          "f1": 0.5523
+        },
+        "process": {
+          "f1": 0
+        }
+      }
+    },
+    "e11": {
+      "experimentId": "ee250001-0000-0000-0000-000000000014",
+      "label": "Override-pattern feedback loop",
+      "scoresBefore": {
+        "precision": 0.9459,
+        "recall": 0.814,
+        "f1": 0.875,
+        "truePositives": 35,
+        "falsePositives": 2,
+        "falseNegatives": 8,
+        "perCategory": {
+          "technical": {
+            "precision": 0.9375,
+            "recall": 0.8333,
+            "f1": 0.8824
+          },
+          "soft": {
+            "precision": 1,
+            "recall": 0.875,
+            "f1": 0.9333
+          },
+          "process": {
+            "precision": 0.8571,
+            "recall": 0.6667,
+            "f1": 0.75
+          }
+        }
+      },
+      "scoresAfter": {
+        "precision": 1,
+        "recall": 0.8605,
+        "f1": 0.925,
+        "truePositives": 37,
+        "falsePositives": 0,
+        "falseNegatives": 6,
+        "perCategory": {
+          "technical": {
+            "precision": 1,
+            "recall": 0.8333,
+            "f1": 0.9091
+          },
+          "soft": {
+            "precision": 1,
+            "recall": 0.875,
+            "f1": 0.9333
+          },
+          "process": {
+            "precision": 1,
+            "recall": 0.8889,
+            "f1": 0.9412
+          }
+        }
+      },
+      "liftOverE9": {
+        "f1": 0.05,
+        "precision": 0.0541,
+        "recall": 0.0465
+      },
+      "perCategoryLiftOverE9": {
+        "technical": {
+          "f1": 0.0267
+        },
+        "soft": {
+          "f1": 0
+        },
+        "process": {
+          "f1": 0.1912
+        }
+      },
+      "patternCount": 7
+    }
+  },
+  "fairness": {
+    "note": "Per (seniority::role) slice scored against the held-out reference set. Single-employee buckets are noisy by construction; treat as descriptive only.",
+    "buckets": [
+      {
+        "bucket": "lead::Engineering lead",
+        "employeeIds": [
+          "emp-02"
+        ],
+        "scores": {
+          "precision": 1,
+          "recall": 0.7778,
+          "f1": 0.875,
+          "truePositives": 7,
+          "falsePositives": 0,
+          "falseNegatives": 2,
+          "perCategory": {
+            "technical": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "soft": {
+              "precision": 1,
+              "recall": 0.8,
+              "f1": 0.8889
+            },
+            "process": {
+              "precision": 1,
+              "recall": 0.6667,
+              "f1": 0.8
+            }
+          }
+        }
+      },
+      {
+        "bucket": "principal::Principal engineer",
+        "employeeIds": [
+          "emp-06"
+        ],
+        "scores": {
+          "precision": 1,
+          "recall": 0.9,
+          "f1": 0.9474,
+          "truePositives": 9,
+          "falsePositives": 0,
+          "falseNegatives": 1,
+          "perCategory": {
+            "technical": {
+              "precision": 1,
+              "recall": 0.75,
+              "f1": 0.8571
+            },
+            "soft": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "process": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        }
+      },
+      {
+        "bucket": "senior::Senior data engineer",
+        "employeeIds": [
+          "emp-04"
+        ],
+        "scores": {
+          "precision": 1,
+          "recall": 0.8571,
+          "f1": 0.9231,
+          "truePositives": 6,
+          "falsePositives": 0,
+          "falseNegatives": 1,
+          "perCategory": {
+            "technical": {
+              "precision": 1,
+              "recall": 0.8,
+              "f1": 0.8889
+            },
+            "soft": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "process": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        }
+      },
+      {
+        "bucket": "senior::Senior full-stack engineer",
+        "employeeIds": [
+          "emp-01"
+        ],
+        "scores": {
+          "precision": 1,
+          "recall": 0.8889,
+          "f1": 0.9412,
+          "truePositives": 8,
+          "falsePositives": 0,
+          "falseNegatives": 1,
+          "perCategory": {
+            "technical": {
+              "precision": 1,
+              "recall": 0.8333,
+              "f1": 0.9091
+            },
+            "soft": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "process": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        }
+      },
+      {
+        "bucket": "senior::Senior product designer",
+        "employeeIds": [
+          "emp-09"
+        ],
+        "scores": {
+          "precision": 1,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "truePositives": 7,
+          "falsePositives": 0,
+          "falseNegatives": 1,
+          "perCategory": {
+            "technical": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            "soft": {
+              "precision": 1,
+              "recall": 0.8,
+              "f1": 0.8889
+            },
+            "process": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "corpus": {
+    "employeeCount": 14,
+    "referenceEmployeeCount": 5,
+    "referenceRatingCount": 47,
+    "skillCount": 30,
+    "overrideCount": 40
+  }
+}

@@ -7,3 +7,9 @@ dist/
 *.log
 .DS_Store
 .tsbuildinfo
+
+# Allow committed reference reports; ignore ad-hoc reports
+reports/*.json
+!reports/combined-evaluation.json
+!reports/e9-comparison.json
+!reports/e11-feedback-loop.json
