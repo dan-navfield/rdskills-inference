@@ -8,10 +8,19 @@
  *     |inferredLevel - referenceLevel| <= 0.2
  *   - Predictions for skills not in the reference are ignored (the reference
  *     is the held-out test set; absence is "unknown", not "negative").
+ *
+ * The matching is per (employeeId, skillId). Callers can either pass a
+ * flat list of inferred skills (for a single employee), in which case the
+ * inferred employeeId is implicit, or attach an employeeId to each inferred
+ * row when scoring across multiple employees.
  */
 
 import type { InferredSkill } from "./inference.js";
 import type { ReferenceRating, Skill } from "./corpus.js";
+
+export interface InferredSkillWithEmployee extends InferredSkill {
+  employeeId?: string;
+}
 
 export interface CategoryScores {
   precision: number;
@@ -40,30 +49,53 @@ export const POSITIVE_THRESHOLD = 0.5;
 export const LEVEL_TOLERANCE = 0.2;
 
 export function scoreAgainstReference(
-  inferred: InferredSkill[],
+  inferred: InferredSkillWithEmployee[],
   reference: ReferenceRating[],
   skills: Skill[],
 ): Scores {
   const skillsById = new Map(skills.map((s) => [s.id, s]));
-  const referenceBySkill = new Map(reference.map((r) => [r.skill, r]));
-  const referenceSkillIds = new Set(reference.map((r) => r.skill));
+  // Lookup keyed by composite (employeeId, skillId). When callers pass a
+  // single-employee profile without employeeId on each row, we group
+  // everything under a synthetic key and the reference set is filtered to
+  // a single matching employee anyway.
+  const inferredEmployeeIds = new Set(
+    inferred.map((i) => i.employeeId).filter((id): id is string => !!id),
+  );
+  const referenceEmployeeIds = new Set(reference.map((r) => r.employeeId));
+
+  // If the inferred rows do not carry employeeIds, fall back to the legacy
+  // single-bucket behaviour. Only used by direct unit tests.
+  const useComposite =
+    inferredEmployeeIds.size > 0 || referenceEmployeeIds.size > 1;
+
+  const referenceByKey = new Map<string, ReferenceRating>();
+  for (const r of reference) {
+    const key = useComposite ? `${r.employeeId}::${r.skill}` : r.skill;
+    referenceByKey.set(key, r);
+  }
+  const referenceKeys = new Set(referenceByKey.keys());
 
   const tally = freshTally();
   const tech = freshTally();
   const soft = freshTally();
   const proc = freshTally();
-
   const tallyForCat = (cat: Skill["category"]) =>
     cat === "technical" ? tech : cat === "soft" ? soft : proc;
 
-  // Walk inferred skills that exist in the reference: TP / FP attribution.
+  const inferredKeys = new Set<string>();
+
   for (const inf of inferred) {
-    if (!referenceSkillIds.has(inf.skillId)) {
-      continue;
-    }
+    const key = useComposite
+      ? `${inf.employeeId ?? "?"}::${inf.skillId}`
+      : inf.skillId;
+    if (!referenceKeys.has(key)) continue;
     const skill = skillsById.get(inf.skillId);
-    const ref = referenceBySkill.get(inf.skillId);
+    const ref = referenceByKey.get(key);
     if (!skill || !ref) continue;
+
+    if (inf.level >= POSITIVE_THRESHOLD) {
+      inferredKeys.add(key);
+    }
 
     const predictedPos = inf.level >= POSITIVE_THRESHOLD;
     const refPos = ref.level >= POSITIVE_THRESHOLD;
@@ -76,9 +108,6 @@ export function scoreAgainstReference(
       tally.falsePositives += 1;
       tallyForCat(skill.category).falsePositives += 1;
     } else if (predictedPos && refPos && !within) {
-      // Predicted positive on the right skill but at the wrong level: this is
-      // a "soft" miss — counts as a false positive for precision but the
-      // reference still expects something here, so also a false negative.
       tally.falsePositives += 1;
       tally.falseNegatives += 1;
       tallyForCat(skill.category).falsePositives += 1;
@@ -86,15 +115,13 @@ export function scoreAgainstReference(
     }
   }
 
-  // Walk reference skills missed by inference (FN attribution).
-  const inferredSkillIds = new Set(
-    inferred.filter((i) => i.level >= POSITIVE_THRESHOLD).map((i) => i.skillId),
-  );
-  for (const ref of reference) {
-    if (ref.level < POSITIVE_THRESHOLD) continue;
-    const skill = skillsById.get(ref.skill);
+  // Reference-positive rows missed by inference: FN attribution.
+  for (const r of reference) {
+    if (r.level < POSITIVE_THRESHOLD) continue;
+    const key = useComposite ? `${r.employeeId}::${r.skill}` : r.skill;
+    const skill = skillsById.get(r.skill);
     if (!skill) continue;
-    if (!inferredSkillIds.has(ref.skill)) {
+    if (!inferredKeys.has(key)) {
       tally.falseNegatives += 1;
       tallyForCat(skill.category).falseNegatives += 1;
     }

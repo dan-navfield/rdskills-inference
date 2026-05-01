@@ -32,14 +32,18 @@ test("inferSoftSkills lifts the soft-skills F1 over inferSkills on the reference
   const employeeIds = Array.from(
     new Set(corpus.reference.map((r) => r.employeeId)),
   );
-  const e1Rows = (
-    await Promise.all(employeeIds.map((id) => inferSkills(id, corpus, config)))
-  ).flat();
-  const e9Rows = (
-    await Promise.all(
-      employeeIds.map((id) => inferSoftSkills(id, corpus, config)),
-    )
-  ).flat();
+  const e1ByEmp = await Promise.all(
+    employeeIds.map(async (id) => ({ id, rows: await inferSkills(id, corpus, config) })),
+  );
+  const e9ByEmp = await Promise.all(
+    employeeIds.map(async (id) => ({ id, rows: await inferSoftSkills(id, corpus, config) })),
+  );
+  const e1Rows = e1ByEmp.flatMap(({ id, rows }) =>
+    rows.map((r) => ({ ...r, employeeId: id })),
+  );
+  const e9Rows = e9ByEmp.flatMap(({ id, rows }) =>
+    rows.map((r) => ({ ...r, employeeId: id })),
+  );
 
   const e1Scores = scoreAgainstReference(e1Rows, corpus.reference, corpus.skills);
   const e9Scores = scoreAgainstReference(e9Rows, corpus.reference, corpus.skills);

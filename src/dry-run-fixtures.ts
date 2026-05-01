@@ -245,6 +245,87 @@ for (const [k, v] of Object.entries(e9Fixtures)) {
   fixtures[k] = v;
 }
 
+// ---- E11 distilled patterns from the override corpus.
+const e11Fixtures: Record<string, unknown> = {
+  "feedback-loop:patterns": {
+    patterns: [
+      {
+        pattern: "junior self-report inflation on technical skills",
+        appliesWhen: { seniority: ["junior"], skillCategory: ["technical"] },
+        delta: -0.12,
+        rationale:
+          "Juniors over-rate technical depth on declared skills; calibrate down.",
+      },
+      {
+        pattern: "principal leadership signal under-rated by inference",
+        appliesWhen: {
+          seniority: ["principal"],
+          skillIds: ["skl-leadership", "skl-mentoring", "skl-stakeholder"],
+        },
+        delta: 0.10,
+        rationale:
+          "Principals lead by review/mentor signal that contribution graph under-counts.",
+      },
+      {
+        pattern: "code-review craft consistently under-rated",
+        appliesWhen: { skillIds: ["skl-code-review"] },
+        delta: 0.25,
+        rationale:
+          "Quality of reviews scales above raw count; inference under-weights.",
+      },
+      {
+        pattern: "senior+ reviewer TypeScript fluency under-rated",
+        appliesWhen: {
+          seniority: ["senior", "lead", "principal"],
+          skillIds: ["skl-typescript"],
+        },
+        delta: 0.10,
+        rationale:
+          "Senior reviewers read TS daily even when not authoring; inference under-counts.",
+      },
+      {
+        pattern: "designer engineering-skill exposure over-rated",
+        appliesWhen: {
+          role: ["Senior product designer", "Junior designer"],
+          skillIds: [
+            "skl-typescript",
+            "skl-react",
+            "skl-nextjs",
+            "skl-postgres",
+            "skl-supabase",
+          ],
+        },
+        delta: -0.30,
+        rationale:
+          "Designers' engineering exposure is incidental; their TS/React rows over-weight prototyping. Design skills (figma, css, design-system) excluded.",
+      },
+      {
+        pattern: "incident response under-rated when on-call lead",
+        appliesWhen: {
+          role: ["Senior platform engineer"],
+          skillIds: ["skl-incident"],
+        },
+        delta: 0.15,
+        rationale:
+          "Platform engineers carry on-call burden that the runbook authorship signal misses.",
+      },
+      {
+        pattern: "lead/EM stakeholder + leadership under-rated",
+        appliesWhen: {
+          seniority: ["lead"],
+          skillIds: ["skl-leadership", "skl-stakeholder"],
+        },
+        delta: 0.08,
+        rationale:
+          "Engineering managers lead via 1:1s and exec liaison that no signal captures directly.",
+      },
+    ],
+  },
+};
+for (const [k, v] of Object.entries(e11Fixtures)) {
+  fixtures[k] = v;
+}
+
 export function lookupFixture(key: string): unknown {
   return Object.prototype.hasOwnProperty.call(fixtures, key)
     ? fixtures[key]

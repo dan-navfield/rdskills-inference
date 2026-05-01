@@ -1,0 +1,58 @@
+{
+  "_comment": "Synthetic decision-maker overrides on prior inference output. Each row is a manual correction by an engineering manager / R&D lead. Patterns embedded: (a) early inference systematically over-rates self-reported skills for juniors, (b) early inference under-rates code-review craft, (c) early inference misses leadership signals for principals when project volume is moderate, (d) inference over-rates technical depth for cross-functional designers.",
+  "overrides": [
+    { "employeeId": "emp-01", "skillId": "skl-architecture", "originalLevel": 0.85, "overrideLevel": 0.70, "reason": "Influential, not lead architect — calibrate down." },
+    { "employeeId": "emp-01", "skillId": "skl-postgres",     "originalLevel": 0.85, "overrideLevel": 0.70, "reason": "Strong query author but not a DBA." },
+    { "employeeId": "emp-01", "skillId": "skl-mentoring",    "originalLevel": 0.30, "overrideLevel": 0.45, "reason": "Pairs with juniors more than the contribution graph reveals." },
+
+    { "employeeId": "emp-02", "skillId": "skl-code-review",  "originalLevel": 0.78, "overrideLevel": 0.90, "reason": "Quality of reviews higher than count alone implies." },
+    { "employeeId": "emp-02", "skillId": "skl-architecture", "originalLevel": 0.82, "overrideLevel": 0.90, "reason": "Owns architectural direction across pod." },
+    { "employeeId": "emp-02", "skillId": "skl-incident",     "originalLevel": 0.55, "overrideLevel": 0.50, "reason": "Co-author only, not on-call lead." },
+
+    { "employeeId": "emp-03", "skillId": "skl-typescript",   "originalLevel": 0.78, "overrideLevel": 0.65, "reason": "Frontend focus, less backend TS depth." },
+    { "employeeId": "emp-03", "skillId": "skl-react",        "originalLevel": 0.75, "overrideLevel": 0.75, "reason": "Confirmed." },
+    { "employeeId": "emp-03", "skillId": "skl-architecture", "originalLevel": 0.45, "overrideLevel": 0.30, "reason": "Junior contributor only." },
+
+    { "employeeId": "emp-04", "skillId": "skl-aws",          "originalLevel": 0.78, "overrideLevel": 0.70, "reason": "Confident on data infra not full AWS." },
+    { "employeeId": "emp-04", "skillId": "skl-cicd",         "originalLevel": 0.55, "overrideLevel": 0.50, "reason": "Touches indirectly via warehouse migration." },
+    { "employeeId": "emp-04", "skillId": "skl-mentoring",    "originalLevel": 0.30, "overrideLevel": 0.30, "reason": "Confirmed — limited junior pairing." },
+
+    { "employeeId": "emp-05", "skillId": "skl-typescript",   "originalLevel": 0.65, "overrideLevel": 0.50, "reason": "Junior — self-report inflates." },
+    { "employeeId": "emp-05", "skillId": "skl-rest",         "originalLevel": 0.60, "overrideLevel": 0.50, "reason": "Junior — self-report inflates." },
+    { "employeeId": "emp-05", "skillId": "skl-testing",      "originalLevel": 0.55, "overrideLevel": 0.45, "reason": "Junior — self-report inflates." },
+
+    { "employeeId": "emp-06", "skillId": "skl-leadership",   "originalLevel": 0.78, "overrideLevel": 0.90, "reason": "Principal — direction-setter across pods, missed by inference." },
+    { "employeeId": "emp-06", "skillId": "skl-mentoring",    "originalLevel": 0.78, "overrideLevel": 0.90, "reason": "Top mentor in the company." },
+    { "employeeId": "emp-06", "skillId": "skl-code-review",  "originalLevel": 0.82, "overrideLevel": 0.92, "reason": "Reviews are deep + influential, not just numerous." },
+    { "employeeId": "emp-06", "skillId": "skl-stakeholder",  "originalLevel": 0.55, "overrideLevel": 0.78, "reason": "Exec-facing principal — under-rated." },
+    { "employeeId": "emp-06", "skillId": "skl-typescript",   "originalLevel": 0.55, "overrideLevel": 0.65, "reason": "Reads + reviews TS daily." },
+
+    { "employeeId": "emp-07", "skillId": "skl-typescript",   "originalLevel": 0.75, "overrideLevel": 0.70, "reason": "Mid-level confirmed." },
+    { "employeeId": "emp-07", "skillId": "skl-postgres",     "originalLevel": 0.65, "overrideLevel": 0.65, "reason": "Confirmed." },
+
+    { "employeeId": "emp-08", "skillId": "skl-incident",     "originalLevel": 0.65, "overrideLevel": 0.80, "reason": "On-call lead — missed by inference." },
+    { "employeeId": "emp-08", "skillId": "skl-cicd",         "originalLevel": 0.78, "overrideLevel": 0.80, "reason": "Confirmed." },
+    { "employeeId": "emp-08", "skillId": "skl-collaboration","originalLevel": 0.55, "overrideLevel": 0.70, "reason": "Cross-pod liaison; chat signal under-rates." },
+
+    { "employeeId": "emp-09", "skillId": "skl-react",        "originalLevel": 0.55, "overrideLevel": 0.40, "reason": "Designer prototypes only — not production React." },
+    { "employeeId": "emp-09", "skillId": "skl-typescript",   "originalLevel": 0.50, "overrideLevel": 0.30, "reason": "Designer — TS exposure incidental." },
+    { "employeeId": "emp-09", "skillId": "skl-figma",        "originalLevel": 0.85, "overrideLevel": 0.95, "reason": "Owns design system v2 — top of cohort." },
+    { "employeeId": "emp-09", "skillId": "skl-discovery",    "originalLevel": 0.75, "overrideLevel": 0.85, "reason": "Runs cross-product discovery." },
+    { "employeeId": "emp-09", "skillId": "skl-empathy",      "originalLevel": 0.70, "overrideLevel": 0.85, "reason": "User-research lead — under-rated by inference." },
+
+    { "employeeId": "emp-10", "skillId": "skl-typescript",   "originalLevel": 0.62, "overrideLevel": 0.45, "reason": "Junior — self-report inflates." },
+    { "employeeId": "emp-10", "skillId": "skl-react",        "originalLevel": 0.60, "overrideLevel": 0.45, "reason": "Junior — small contribution volume." },
+
+    { "employeeId": "emp-11", "skillId": "skl-leadership",   "originalLevel": 0.70, "overrideLevel": 0.80, "reason": "EM — leadership signal under-rated." },
+    { "employeeId": "emp-11", "skillId": "skl-stakeholder",  "originalLevel": 0.70, "overrideLevel": 0.80, "reason": "EM — exec liaison." },
+
+    { "employeeId": "emp-12", "skillId": "skl-architecture", "originalLevel": 0.55, "overrideLevel": 0.40, "reason": "Mid-level — reads but not authors RFCs." },
+    { "employeeId": "emp-12", "skillId": "skl-llm",          "originalLevel": 0.45, "overrideLevel": 0.30, "reason": "Touches via rdappgenerator only." },
+
+    { "employeeId": "emp-13", "skillId": "skl-architecture", "originalLevel": 0.55, "overrideLevel": 0.45, "reason": "Specialist not generalist." },
+    { "employeeId": "emp-13", "skillId": "skl-aws",          "originalLevel": 0.55, "overrideLevel": 0.45, "reason": "Touches via feature store only." },
+
+    { "employeeId": "emp-14", "skillId": "skl-figma",        "originalLevel": 0.55, "overrideLevel": 0.45, "reason": "Junior designer — self-report inflates." },
+    { "employeeId": "emp-14", "skillId": "skl-react",        "originalLevel": 0.42, "overrideLevel": 0.30, "reason": "Junior designer — minimal React exposure." }
+  ]
+}

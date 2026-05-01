@@ -15,6 +15,7 @@ import {
   type ExpandedCorpus,
   loadCorpus,
   loadExpandedCorpus,
+  loadOverrides,
   findEmployee,
   skillById,
 } from "./corpus.js";
@@ -26,6 +27,14 @@ import {
   scoreAgainstReference,
   selfReportBaseline,
 } from "./scoring.js";
+import {
+  applyOverrides,
+  applyPatterns,
+  distilPatterns,
+  inferAll,
+  measureLift,
+  type RefinedSkillProfile,
+} from "./feedback-loop.js";
 
 interface CliArgs {
   employee?: string;
@@ -124,10 +133,14 @@ async function main(): Promise<void> {
   }
 
   if (args.feedbackLoop) {
+    const expanded = await loadExpandedCorpus();
+    const overrides = await loadOverrides();
     log(
       "init",
-      "this stage lands in a later commit; falling back to E1 for now",
+      `feedback-loop: ${expanded.employees.length} employees, ${overrides.length} overrides`,
     );
+    await runFeedbackLoop(expanded, overrides, config);
+    return;
   }
 
   const corpus = await loadCorpus();
@@ -201,8 +214,8 @@ async function runReferenceSet(
       `${id}: inferred F1=${empScores.f1.toFixed(3)} (P=${empScores.precision.toFixed(3)} R=${empScores.recall.toFixed(3)}) baseline F1=${baseScores.f1.toFixed(3)}`,
     );
 
-    allInferred.push(...inferred);
-    baselineInferred.push(...baseline);
+    allInferred.push(...inferred.map((i) => ({ ...i, employeeId: id })));
+    baselineInferred.push(...baseline.map((i) => ({ ...i, employeeId: id })));
   }
 
   const overall = scoreAgainstReference(
@@ -252,14 +265,14 @@ async function runSoftSkillsReferenceSet(
   );
   log("e9", `running soft-skills inference across ${employeeIds.length} reference employee(s)`);
 
-  const allE9: InferredSkill[] = [];
-  const allE1: InferredSkill[] = [];
+  const allE9: (InferredSkill & { employeeId: string })[] = [];
+  const allE1: (InferredSkill & { employeeId: string })[] = [];
 
   for (const id of employeeIds) {
     const e9 = await inferSoftSkills(id, corpus, config);
     const e1 = await inferSkills(id, corpus, config);
-    allE9.push(...e9);
-    allE1.push(...e1);
+    allE9.push(...e9.map((i) => ({ ...i, employeeId: id })));
+    allE1.push(...e1.map((i) => ({ ...i, employeeId: id })));
     const refEmp = corpus.reference.filter((r) => r.employeeId === id);
     const e9Scores = scoreAgainstReference(e9, refEmp, corpus.skills);
     const e1Scores = scoreAgainstReference(e1, refEmp, corpus.skills);
@@ -279,6 +292,68 @@ async function runSoftSkillsReferenceSet(
     `soft-skills lift: F1 ${(e9Overall.perCategory.soft.f1 - e1Overall.perCategory.soft.f1).toFixed(3)} ` +
       `technical-skills change: F1 ${(e9Overall.perCategory.technical.f1 - e1Overall.perCategory.technical.f1).toFixed(3)}`,
   );
+}
+
+async function runFeedbackLoop(
+  corpus: ExpandedCorpus,
+  overrides: Awaited<ReturnType<typeof loadOverrides>>,
+  config: ReturnType<typeof detectConfig>,
+): Promise<void> {
+  const employeeIds = corpus.employees.map((e) => e.id);
+
+  log("e11", `running E9 baseline inference for ${employeeIds.length} employees`);
+  const before = await inferAll(employeeIds, corpus, config);
+
+  log("e11", "distilling patterns from override corpus");
+  const patterns = await distilPatterns(overrides, corpus, config);
+  for (const p of patterns) {
+    log("e11", `  pattern (delta=${p.delta >= 0 ? "+" : ""}${p.delta.toFixed(2)}): ${p.pattern}`);
+  }
+
+  log("e11", "applying patterns to baseline profiles");
+  const skillCategoryOf = (id: string) =>
+    corpus.skills.find((s) => s.id === id)?.category;
+  const after: RefinedSkillProfile[] = before.map((profile) => {
+    const employee = findEmployee(corpus, profile.employeeId);
+    return applyPatterns(profile, employee, patterns, skillCategoryOf);
+  });
+
+  log("e11", "measuring lift on the reference set (5 employees)");
+  const referenceEmployeeIds = new Set(corpus.reference.map((r) => r.employeeId));
+  const beforeScored = before.filter((p) => referenceEmployeeIds.has(p.employeeId));
+  const afterScored = after.filter((p) => referenceEmployeeIds.has(p.employeeId));
+  const { before: bScores, after: aScores, lift } = measureLift(
+    beforeScored,
+    afterScored,
+    corpus.reference,
+    corpus.skills,
+  );
+
+  log("e11", `before: ${formatScores(bScores)}`);
+  log("e11", `after:  ${formatScores(aScores)}`);
+  log(
+    "e11",
+    `lift: F1 ${formatDelta(lift.f1Lift)} (P ${formatDelta(lift.precisionLift)}, R ${formatDelta(lift.recallLift)})`,
+  );
+  log(
+    "e11",
+    `per-category lift: technical F1 ${formatDelta(lift.perCategory.technical.f1Lift)} | soft F1 ${formatDelta(lift.perCategory.soft.f1Lift)} | process F1 ${formatDelta(lift.perCategory.process.f1Lift)}`,
+  );
+
+  // Upper-bound: apply overrides exactly.
+  const exact = applyOverrides(beforeScored, overrides);
+  const exactScores = scoreAgainstReference(
+    exact.flatMap((p) =>
+      p.skills.map((s) => ({ ...s, employeeId: p.employeeId })),
+    ),
+    corpus.reference,
+    corpus.skills,
+  );
+  log("e11", `exact-override upper-bound: ${formatScores(exactScores)}`);
+}
+
+function formatDelta(x: number): string {
+  return `${x >= 0 ? "+" : ""}${x.toFixed(3)}`;
 }
 
 function printInferred(corpus: Corpus, inferred: InferredSkill[]): void {
