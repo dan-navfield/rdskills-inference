@@ -1,11 +1,28 @@
 #!/usr/bin/env tsx
 /**
- * rdskills-inference CLI entry point — stub.
+ * rdskills-inference CLI entry point.
  *
- * Stage scaffold (commit 1). The LLM abstraction, inference pipeline,
- * scoring, soft-skills probe, feedback-loop, and combined evaluation are
- * wired in subsequent commits.
+ * Flags pick which experiment(s) to run:
+ *   (no flags)                            -> combined harness (E1+E9+E11)   [commit 5]
+ *   --employee <id>                       -> E1 single-employee inference   [commit 2]
+ *   --all                                 -> E1 across the reference set    [commit 2]
+ *   --soft-skills [--all]                 -> E9 soft-skills probe           [commit 3]
+ *   --feedback-loop                       -> E11 override-pattern loop      [commit 4]
  */
+
+import {
+  type Corpus,
+  loadCorpus,
+  findEmployee,
+  skillById,
+} from "./corpus.js";
+import { detectConfig } from "./llm.js";
+import { type InferredSkill, inferSkills } from "./inference.js";
+import {
+  type Scores,
+  scoreAgainstReference,
+  selfReportBaseline,
+} from "./scoring.js";
 
 interface CliArgs {
   employee?: string;
@@ -60,10 +77,10 @@ function printHelp(): void {
     "",
     "Usage:",
     "  npm run experiment                            # combined harness (E1+E9+E11)",
-    "  npm run experiment -- --employee <id>         # E1 — single employee inference",
-    "  npm run experiment -- --all                   # E1 — score across reference set",
-    "  npm run experiment -- --soft-skills --all     # E9 — soft-skills probe",
-    "  npm run experiment -- --feedback-loop         # E11 — override-pattern loop",
+    "  npm run experiment -- --employee <id>         # E1 - single employee inference",
+    "  npm run experiment -- --all                   # E1 - score across reference set",
+    "  npm run experiment -- --soft-skills --all     # E9 - soft-skills probe",
+    "  npm run experiment -- --feedback-loop         # E11 - override-pattern loop",
     "",
     "Environment:",
     "  AI_GATEWAY_API_KEY   Preferred. Routes through the Vercel AI Gateway.",
@@ -86,14 +103,123 @@ async function main(): Promise<void> {
     return;
   }
 
-  log("init", "scaffold ready - inference pipeline wiring lands in commit 2");
+  const config = detectConfig(false);
+  log("init", `mode=${config.mode} model=${config.modelId}`);
 
-  // Touch every arg so noUnusedLocals / strict mode is happy in the stub.
-  void args.employee;
-  void args.all;
-  void args.softSkills;
-  void args.feedbackLoop;
-  void args.out;
+  const corpus = await loadCorpus();
+  log(
+    "init",
+    `corpus loaded: ${corpus.employees.length} employees, ${corpus.skills.length} skills, ${corpus.reference.length} reference ratings`,
+  );
+
+  if (args.softSkills || args.feedbackLoop) {
+    log(
+      "init",
+      "this stage lands in a later commit; falling back to E1 for now",
+    );
+  }
+
+  if (args.employee) {
+    await runSingleEmployee(args.employee, corpus, config);
+    return;
+  }
+  if (args.all) {
+    await runReferenceSet(corpus, config);
+    return;
+  }
+
+  // No flags -> default to E1 across reference set until commit 5 wires the
+  // combined harness.
+  await runReferenceSet(corpus, config);
+}
+
+async function runSingleEmployee(
+  employeeId: string,
+  corpus: Corpus,
+  config: ReturnType<typeof detectConfig>,
+): Promise<void> {
+  const employee = findEmployee(corpus, employeeId);
+  log("e1", `inferring skills for ${employee.name} (${employee.id})`);
+  const inferred = await inferSkills(employee.id, corpus, config);
+  log("e1", `produced ${inferred.length} skill row(s)`);
+  printInferred(corpus, inferred);
+
+  const referenceForEmployee = corpus.reference.filter(
+    (r) => r.employeeId === employee.id,
+  );
+  if (referenceForEmployee.length > 0) {
+    const scores = scoreAgainstReference(
+      inferred,
+      referenceForEmployee,
+      corpus.skills,
+    );
+    log("e1", `scores: ${formatScores(scores)}`);
+  } else {
+    log("e1", "no reference rating for this employee; skipping scoring");
+  }
+}
+
+async function runReferenceSet(
+  corpus: Corpus,
+  config: ReturnType<typeof detectConfig>,
+): Promise<void> {
+  const employeeIds = Array.from(
+    new Set(corpus.reference.map((r) => r.employeeId)),
+  );
+  log("e1", `running across ${employeeIds.length} reference employee(s)`);
+
+  const allInferred: InferredSkill[] = [];
+  const baselineInferred: InferredSkill[] = [];
+
+  for (const id of employeeIds) {
+    const employee = findEmployee(corpus, id);
+    const inferred = await inferSkills(id, corpus, config);
+    const baseline = selfReportBaseline(employee.declaredSkills);
+
+    const refForEmp = corpus.reference.filter((r) => r.employeeId === id);
+    const empScores = scoreAgainstReference(inferred, refForEmp, corpus.skills);
+    const baseScores = scoreAgainstReference(baseline, refForEmp, corpus.skills);
+    log(
+      "e1",
+      `${id}: inferred F1=${empScores.f1.toFixed(3)} (P=${empScores.precision.toFixed(3)} R=${empScores.recall.toFixed(3)}) baseline F1=${baseScores.f1.toFixed(3)}`,
+    );
+
+    allInferred.push(...inferred);
+    baselineInferred.push(...baseline);
+  }
+
+  const overall = scoreAgainstReference(
+    allInferred,
+    corpus.reference,
+    corpus.skills,
+  );
+  const baselineOverall = scoreAgainstReference(
+    baselineInferred,
+    corpus.reference,
+    corpus.skills,
+  );
+
+  log("e1", "");
+  log("e1", `overall (inferred): ${formatScores(overall)}`);
+  log("e1", `overall (baseline): ${formatScores(baselineOverall)}`);
+  log(
+    "e1",
+    `lift over self-report baseline: F1 ${(overall.f1 - baselineOverall.f1).toFixed(3)} (P ${(overall.precision - baselineOverall.precision).toFixed(3)}, R ${(overall.recall - baselineOverall.recall).toFixed(3)})`,
+  );
+}
+
+function printInferred(corpus: Corpus, inferred: InferredSkill[]): void {
+  for (const inf of inferred) {
+    const skill = skillById(corpus, inf.skillId);
+    const name = skill?.name ?? inf.skillId;
+    process.stdout.write(
+      `  ${inf.level.toFixed(2)}  conf=${inf.confidence.toFixed(2)}  ${name.padEnd(28)}  [${inf.evidenceTypes.join(",")}]\n`,
+    );
+  }
+}
+
+function formatScores(s: Scores): string {
+  return `P=${s.precision.toFixed(3)} R=${s.recall.toFixed(3)} F1=${s.f1.toFixed(3)} (TP=${s.truePositives} FP=${s.falsePositives} FN=${s.falseNegatives})`;
 }
 
 main().catch((err: unknown) => {

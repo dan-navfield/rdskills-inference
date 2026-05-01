@@ -1,0 +1,182 @@
+/**
+ * Deterministic canned LLM responses for dry-run mode.
+ *
+ * Each entry is keyed by a fixture identifier that the calling stage supplies.
+ * Fixtures must match the schema declared by the caller. When no fixture is
+ * registered for a key the LLM abstraction falls back to a generic
+ * schema-walker.
+ *
+ * Mirror of the rdappgenerator pattern. See src/inference.ts for the
+ * "inference:adjustments:<employeeId>" callers, src/soft-skills.ts for the
+ * "soft-skills:adjustments:<employeeId>" callers, and src/feedback-loop.ts
+ * for the "feedback-loop:patterns" caller.
+ */
+
+const fixtures: Record<string, unknown> = {
+  // ---- E1 inference adjustments. Empty arrays are valid; deltas are small
+  // refinements only. Keys present so dry-run is hermetic per employee.
+  "inference:adjustments:emp-01": {
+    adjustments: [
+      { skillId: "skl-typescript", delta: 0.0, rationale: "Aggregate matches expected senior TS output." },
+      { skillId: "skl-react", delta: 0.0, rationale: "Two-project React contributor." },
+      { skillId: "skl-nextjs", delta: 0.05, rationale: "Tech-note authorship indicates above-baseline depth." },
+      { skillId: "skl-supabase", delta: 0.0, rationale: "Doc + project signal aligned." },
+      { skillId: "skl-postgres", delta: 0.0, rationale: "Reasonable mid-level postgres usage." },
+      { skillId: "skl-architecture", delta: 0.0, rationale: "Influence not lead — keep as aggregated." },
+      { skillId: "skl-css", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-vercel", delta: -0.05, rationale: "Touches Vercel via deploys but not the deploy lead." },
+    ],
+  },
+  "inference:adjustments:emp-02": {
+    adjustments: [
+      { skillId: "skl-typescript", delta: 0.0, rationale: "Lead author, level matches." },
+      { skillId: "skl-architecture", delta: 0.05, rationale: "Top RFC author across pod." },
+      { skillId: "skl-leadership", delta: 0.05, rationale: "Pod lead — reviews + RFCs match." },
+      { skillId: "skl-mentoring", delta: 0.05, rationale: "Reviews + retrospective mentions support a small lift." },
+      { skillId: "skl-code-review", delta: 0.05, rationale: "Highest review count." },
+      { skillId: "skl-incident", delta: 0.0, rationale: "Co-author of runbook only." },
+    ],
+  },
+  "inference:adjustments:emp-03": {
+    adjustments: [
+      { skillId: "skl-react", delta: 0.0, rationale: "Frontend on two projects." },
+      { skillId: "skl-css", delta: 0.0, rationale: "Daily Tailwind." },
+      { skillId: "skl-figma", delta: 0.0, rationale: "Design-system contributor." },
+      { skillId: "skl-typescript", delta: 0.0, rationale: "ok" },
+    ],
+  },
+  "inference:adjustments:emp-04": {
+    adjustments: [
+      { skillId: "skl-python", delta: 0.0, rationale: "Owns python on warehouse + feature store." },
+      { skillId: "skl-postgres", delta: 0.0, rationale: "Top DB author." },
+      { skillId: "skl-data-analysis", delta: 0.05, rationale: "11 tech notes — small lift." },
+      { skillId: "skl-aws", delta: 0.0, rationale: "Authored AWS RFC." },
+      { skillId: "skl-ml", delta: 0.0, rationale: "Contributor not lead." },
+      { skillId: "skl-cicd", delta: 0.0, rationale: "Indirect via warehouse pipeline." },
+    ],
+  },
+  "inference:adjustments:emp-05": {
+    adjustments: [
+      { skillId: "skl-typescript", delta: 0.0, rationale: "Junior — declared + small contribution." },
+      { skillId: "skl-rest", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-testing", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-postgres", delta: 0.0, rationale: "Reads via portal API." },
+      { skillId: "skl-supabase", delta: 0.0, rationale: "ok" },
+    ],
+  },
+  "inference:adjustments:emp-06": {
+    adjustments: [
+      { skillId: "skl-architecture", delta: 0.05, rationale: "Top-of-cohort RFC volume." },
+      { skillId: "skl-llm", delta: 0.05, rationale: "Drove LLM adoption." },
+      { skillId: "skl-ml", delta: 0.0, rationale: "Strong but not leading modelling." },
+      { skillId: "skl-leadership", delta: 0.05, rationale: "Principal-level direction." },
+      { skillId: "skl-mentoring", delta: 0.05, rationale: "Highest review count overall." },
+      { skillId: "skl-code-review", delta: 0.05, rationale: "ok" },
+      { skillId: "skl-stakeholder", delta: 0.05, rationale: "Exec-facing." },
+      { skillId: "skl-typescript", delta: 0.0, rationale: "Reviews TS daily." },
+      { skillId: "skl-python", delta: 0.0, rationale: "Comfortable, not author." },
+      { skillId: "skl-incident", delta: 0.0, rationale: "Runbook contributor." },
+    ],
+  },
+  "inference:adjustments:emp-07": {
+    adjustments: [
+      { skillId: "skl-typescript", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-postgres", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-supabase", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-rest", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-testing", delta: 0.0, rationale: "ok" },
+    ],
+  },
+  "inference:adjustments:emp-08": {
+    adjustments: [
+      { skillId: "skl-aws", delta: 0.0, rationale: "Authored AWS RFC." },
+      { skillId: "skl-cicd", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-vercel", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-incident", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-postgres", delta: 0.0, rationale: "Touches via warehouse migration." },
+      { skillId: "skl-python", delta: 0.0, rationale: "ok" },
+    ],
+  },
+  "inference:adjustments:emp-09": {
+    adjustments: [
+      { skillId: "skl-figma", delta: 0.05, rationale: "Owns design system v2." },
+      { skillId: "skl-discovery", delta: 0.05, rationale: "Runs discovery on portal + onboarding." },
+      { skillId: "skl-empathy", delta: 0.05, rationale: "Cited in user-research retros." },
+      { skillId: "skl-presenting", delta: 0.0, rationale: "Weekly product presentations." },
+      { skillId: "skl-css", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-react", delta: 0.0, rationale: "Prototype-only." },
+    ],
+  },
+  "inference:adjustments:emp-10": {
+    adjustments: [
+      { skillId: "skl-typescript", delta: 0.0, rationale: "Junior." },
+      { skillId: "skl-react", delta: 0.0, rationale: "Junior portal contributor." },
+      { skillId: "skl-css", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-figma", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-nextjs", delta: 0.0, rationale: "ok" },
+    ],
+  },
+  "inference:adjustments:emp-11": {
+    adjustments: [
+      { skillId: "skl-leadership", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-stakeholder", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-mentoring", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-agile", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-presenting", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-figma", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-discovery", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-empathy", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-react", delta: 0.0, rationale: "ok" },
+    ],
+  },
+  "inference:adjustments:emp-12": {
+    adjustments: [
+      { skillId: "skl-typescript", delta: 0.0, rationale: "Daily TS author." },
+      { skillId: "skl-react", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-nextjs", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-supabase", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-testing", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-postgres", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-architecture", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-llm", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-rest", delta: 0.0, rationale: "ok" },
+    ],
+  },
+  "inference:adjustments:emp-13": {
+    adjustments: [
+      { skillId: "skl-python", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-ml", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-llm", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-data-analysis", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-architecture", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-aws", delta: 0.0, rationale: "ok" },
+    ],
+  },
+  "inference:adjustments:emp-14": {
+    adjustments: [
+      { skillId: "skl-figma", delta: 0.0, rationale: "Junior designer." },
+      { skillId: "skl-css", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-react", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-discovery", delta: 0.0, rationale: "ok" },
+      { skillId: "skl-empathy", delta: 0.0, rationale: "ok" },
+    ],
+  },
+};
+
+export function lookupFixture(key: string): unknown {
+  return Object.prototype.hasOwnProperty.call(fixtures, key)
+    ? fixtures[key]
+    : undefined;
+}
+
+export function listFixtureKeys(): string[] {
+  return Object.keys(fixtures);
+}
+
+/**
+ * Programmatically register additional fixtures (used by tests / E9 / E11
+ * fixtures registered next to their callers).
+ */
+export function registerFixture(key: string, value: unknown): void {
+  fixtures[key] = value;
+}
