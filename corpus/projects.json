@@ -1,0 +1,14 @@
+{
+  "projects": [
+    { "id": "prj-01", "name": "RandDbot tracker",      "type": "internal-saas",     "technologies": ["skl-typescript", "skl-react", "skl-nextjs", "skl-supabase", "skl-postgres", "skl-vercel"], "contributors": ["emp-01", "emp-02", "emp-03", "emp-12"] },
+    { "id": "prj-02", "name": "Skills inference v1",   "type": "research",          "technologies": ["skl-python", "skl-ml", "skl-llm", "skl-data-analysis"],                                       "contributors": ["emp-04", "emp-06", "emp-13"] },
+    { "id": "prj-03", "name": "Customer portal",       "type": "client-deliverable","technologies": ["skl-typescript", "skl-react", "skl-nextjs", "skl-css", "skl-figma"],                          "contributors": ["emp-01", "emp-03", "emp-09", "emp-10", "emp-12"] },
+    { "id": "prj-04", "name": "Data warehouse migration","type": "internal-platform","technologies": ["skl-postgres", "skl-aws", "skl-python", "skl-data-analysis", "skl-cicd"],                  "contributors": ["emp-04", "emp-08"] },
+    { "id": "prj-05", "name": "Design system v2",      "type": "internal-platform", "technologies": ["skl-figma", "skl-css", "skl-react"],                                                          "contributors": ["emp-03", "emp-09", "emp-14"] },
+    { "id": "prj-06", "name": "Incident response runbook","type": "internal-platform","technologies": ["skl-incident", "skl-cicd", "skl-aws"],                                                       "contributors": ["emp-02", "emp-08", "emp-06"] },
+    { "id": "prj-07", "name": "rdappgenerator",        "type": "research",          "technologies": ["skl-typescript", "skl-llm", "skl-architecture", "skl-testing"],                              "contributors": ["emp-02", "emp-06", "emp-12"] },
+    { "id": "prj-08", "name": "Pricing engine API",    "type": "client-deliverable","technologies": ["skl-typescript", "skl-rest", "skl-postgres", "skl-supabase", "skl-testing"],                 "contributors": ["emp-05", "emp-07", "emp-12"] },
+    { "id": "prj-09", "name": "ML feature store",      "type": "research",          "technologies": ["skl-python", "skl-ml", "skl-data-analysis", "skl-aws"],                                      "contributors": ["emp-04", "emp-13", "emp-06"] },
+    { "id": "prj-10", "name": "Onboarding revamp",     "type": "internal-saas",     "technologies": ["skl-react", "skl-figma", "skl-discovery", "skl-empathy"],                                    "contributors": ["emp-09", "emp-11", "emp-14"] }
+  ]
+}

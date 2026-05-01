@@ -1,0 +1,18 @@
+{
+  "employees": [
+    { "id": "emp-01", "name": "Avery Chen", "role": "Senior full-stack engineer", "seniority": "senior", "declaredSkills": ["skl-typescript", "skl-react", "skl-nextjs", "skl-postgres", "skl-architecture"] },
+    { "id": "emp-02", "name": "Bao Nguyen", "role": "Engineering lead", "seniority": "lead", "declaredSkills": ["skl-typescript", "skl-architecture", "skl-leadership", "skl-mentoring", "skl-code-review"] },
+    { "id": "emp-03", "name": "Chiara Rossi", "role": "Mid-level frontend engineer", "seniority": "mid", "declaredSkills": ["skl-react", "skl-css", "skl-figma", "skl-typescript"] },
+    { "id": "emp-04", "name": "Dimitri Volkov", "role": "Senior data engineer", "seniority": "senior", "declaredSkills": ["skl-python", "skl-postgres", "skl-data-analysis", "skl-aws"] },
+    { "id": "emp-05", "name": "Eleni Papadopoulou", "role": "Junior backend engineer", "seniority": "junior", "declaredSkills": ["skl-typescript", "skl-rest", "skl-testing"] },
+    { "id": "emp-06", "name": "Farouk Idris", "role": "Principal engineer", "seniority": "principal", "declaredSkills": ["skl-architecture", "skl-llm", "skl-ml", "skl-leadership", "skl-mentoring", "skl-stakeholder"] },
+    { "id": "emp-07", "name": "Greta Lindqvist", "role": "Mid-level backend engineer", "seniority": "mid", "declaredSkills": ["skl-typescript", "skl-postgres", "skl-supabase", "skl-rest"] },
+    { "id": "emp-08", "name": "Hassan Mahmoud", "role": "Senior platform engineer", "seniority": "senior", "declaredSkills": ["skl-aws", "skl-cicd", "skl-vercel", "skl-incident"] },
+    { "id": "emp-09", "name": "Indira Patel", "role": "Senior product designer", "seniority": "senior", "declaredSkills": ["skl-figma", "skl-discovery", "skl-empathy", "skl-presenting"] },
+    { "id": "emp-10", "name": "Jorge Almeida", "role": "Junior fullstack engineer", "seniority": "junior", "declaredSkills": ["skl-react", "skl-typescript"] },
+    { "id": "emp-11", "name": "Kavita Reddy", "role": "Engineering manager", "seniority": "lead", "declaredSkills": ["skl-leadership", "skl-stakeholder", "skl-mentoring", "skl-agile", "skl-presenting"] },
+    { "id": "emp-12", "name": "Liam O'Sullivan", "role": "Mid-level fullstack engineer", "seniority": "mid", "declaredSkills": ["skl-typescript", "skl-react", "skl-nextjs", "skl-supabase", "skl-testing"] },
+    { "id": "emp-13", "name": "Marisol Vega", "role": "Senior ML engineer", "seniority": "senior", "declaredSkills": ["skl-python", "skl-ml", "skl-llm", "skl-data-analysis"] },
+    { "id": "emp-14", "name": "Noor Al-Hashimi", "role": "Junior designer", "seniority": "junior", "declaredSkills": ["skl-figma", "skl-css"] }
+  ]
+}

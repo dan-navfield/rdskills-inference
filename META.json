@@ -1,0 +1,12 @@
+{
+  "projectId": "b0000001-0000-0000-0000-000000000002",
+  "coreActivityId": "ca250001-0000-0000-0000-000000000003",
+  "experimentIds": [
+    "ee250001-0000-0000-0000-000000000005",
+    "ee250001-0000-0000-0000-000000000012",
+    "ee250001-0000-0000-0000-000000000014"
+  ],
+  "repoUrl": "https://github.com/dan-navfield/rdskills-inference",
+  "supabaseProjectRef": "jnjziwdnhyayqrkdczcy",
+  "_comment": "Cross-repo metadata shape. To be backported to sibling repos (rdappgenerator, etc.) so future agents can locate the linked RandDbot experiment row(s) without spelunking through README files."
+}

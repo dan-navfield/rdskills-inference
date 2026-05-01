@@ -1,0 +1,19 @@
+{
+  "_comment": "Synthetic chat collaboration signals derived from team-channel activity. Not real personnel data.",
+  "chat": [
+    { "employeeId": "emp-01", "threadCount": 142, "helpfulnessRating": 0.72, "responseTimeMedian": 22, "leadershipMoments": 6 },
+    { "employeeId": "emp-02", "threadCount": 218, "helpfulnessRating": 0.88, "responseTimeMedian": 14, "leadershipMoments": 31 },
+    { "employeeId": "emp-03", "threadCount": 96,  "helpfulnessRating": 0.74, "responseTimeMedian": 26, "leadershipMoments": 4 },
+    { "employeeId": "emp-04", "threadCount": 71,  "helpfulnessRating": 0.78, "responseTimeMedian": 35, "leadershipMoments": 3 },
+    { "employeeId": "emp-05", "threadCount": 38,  "helpfulnessRating": 0.65, "responseTimeMedian": 41, "leadershipMoments": 0 },
+    { "employeeId": "emp-06", "threadCount": 261, "helpfulnessRating": 0.91, "responseTimeMedian": 12, "leadershipMoments": 47 },
+    { "employeeId": "emp-07", "threadCount": 64,  "helpfulnessRating": 0.71, "responseTimeMedian": 28, "leadershipMoments": 2 },
+    { "employeeId": "emp-08", "threadCount": 124, "helpfulnessRating": 0.83, "responseTimeMedian": 9,  "leadershipMoments": 18 },
+    { "employeeId": "emp-09", "threadCount": 178, "helpfulnessRating": 0.86, "responseTimeMedian": 19, "leadershipMoments": 21 },
+    { "employeeId": "emp-10", "threadCount": 24,  "helpfulnessRating": 0.61, "responseTimeMedian": 52, "leadershipMoments": 0 },
+    { "employeeId": "emp-11", "threadCount": 244, "helpfulnessRating": 0.84, "responseTimeMedian": 17, "leadershipMoments": 38 },
+    { "employeeId": "emp-12", "threadCount": 88,  "helpfulnessRating": 0.73, "responseTimeMedian": 24, "leadershipMoments": 5 },
+    { "employeeId": "emp-13", "threadCount": 53,  "helpfulnessRating": 0.76, "responseTimeMedian": 38, "leadershipMoments": 4 },
+    { "employeeId": "emp-14", "threadCount": 19,  "helpfulnessRating": 0.62, "responseTimeMedian": 47, "leadershipMoments": 0 }
+  ]
+}

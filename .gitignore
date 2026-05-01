@@ -1,0 +1,15 @@
+node_modules/
+output/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.tsbuildinfo
+
+# Allow committed reference reports; ignore ad-hoc reports
+reports/*.json
+!reports/combined-evaluation.json
+!reports/e9-comparison.json
+!reports/e11-feedback-loop.json

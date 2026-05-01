@@ -1,0 +1,27 @@
+{
+  "name": "rdskills-inference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-based skills inference. R&D experiments CA3-E1, CA3-E9, CA3-E11 for Hide and Seek Group.",
+  "scripts": {
+    "experiment": "tsx src/cli.ts",
+    "emit-evidence": "tsx tools/emit-evidence-sql.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx 'tests/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.72",
+    "@ai-sdk/gateway": "^3.0.105",
+    "ai": "^6.0.170",
+    "zod": "^4.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

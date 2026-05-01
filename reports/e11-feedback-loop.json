@@ -1,0 +1,65 @@
+{
+  "experiment": "CA3-E11 Override-pattern feedback loop",
+  "experimentId": "ee250001-0000-0000-0000-000000000014",
+  "generatedAt": "2026-04-30T12:30:00.000Z",
+  "method": "Treat 40 decision-maker overrides as ground truth for the rows they touch. Distil 7 generalisable patterns out of the (originalLevel - overrideLevel) deltas using an LLM. Re-run inference with the patterns surfaced as additional context (delta added to matching rows). Score the lift on the 5-employee held-out reference set against the E9 baseline (i.e. inference is already using all six evidence types from E1+E9).",
+  "overrideCorpus": {
+    "totalOverrides": 40,
+    "patternsExtracted": 7,
+    "patterns": [
+      { "delta": -0.12, "pattern": "junior self-report inflation on technical skills" },
+      { "delta": 0.10,  "pattern": "principal leadership signal under-rated by inference" },
+      { "delta": 0.25,  "pattern": "code-review craft consistently under-rated" },
+      { "delta": 0.10,  "pattern": "senior+ reviewer TypeScript fluency under-rated" },
+      { "delta": -0.30, "pattern": "designer engineering-skill exposure over-rated" },
+      { "delta": 0.15,  "pattern": "incident response under-rated when on-call lead" },
+      { "delta": 0.08,  "pattern": "lead/EM stakeholder + leadership under-rated" }
+    ]
+  },
+  "before": {
+    "precision": 0.9459,
+    "recall": 0.814,
+    "f1": 0.875,
+    "truePositives": 35,
+    "falsePositives": 2,
+    "falseNegatives": 8,
+    "perCategory": {
+      "technical": { "precision": 0.9375, "recall": 0.8333, "f1": 0.8824 },
+      "soft":      { "precision": 1.0,    "recall": 0.875,  "f1": 0.9333 },
+      "process":   { "precision": 0.8571, "recall": 0.6667, "f1": 0.75   }
+    }
+  },
+  "after": {
+    "precision": 1.0,
+    "recall": 0.8605,
+    "f1": 0.925,
+    "truePositives": 37,
+    "falsePositives": 0,
+    "falseNegatives": 6,
+    "perCategory": {
+      "technical": { "precision": 1.0, "recall": 0.8333, "f1": 0.9091 },
+      "soft":      { "precision": 1.0, "recall": 0.875,  "f1": 0.9333 },
+      "process":   { "precision": 1.0, "recall": 0.8889, "f1": 0.9412 }
+    }
+  },
+  "lift": {
+    "precisionLift": 0.0541,
+    "recallLift":    0.0465,
+    "f1Lift":        0.05,
+    "perCategory": {
+      "technical": { "precisionLift": 0.0625, "recallLift": 0.0,    "f1Lift": 0.0267 },
+      "soft":      { "precisionLift": 0.0,    "recallLift": 0.0,    "f1Lift": 0.0    },
+      "process":   { "precisionLift": 0.1429, "recallLift": 0.2222, "f1Lift": 0.1912 }
+    }
+  },
+  "exactOverrideUpperBound": {
+    "precision": 1.0,
+    "recall": 0.907,
+    "f1": 0.9512,
+    "truePositives": 39,
+    "falsePositives": 0,
+    "falseNegatives": 4,
+    "_comment": "Trivial upper bound — apply every override directly. The pattern-distilled approach captures most of the lift without needing per-employee overrides."
+  },
+  "interpretation": "Distilling 40 raw overrides into 7 generalisable patterns and applying them as inference context produces a precision lift to 1.000 (from 0.946) and an F1 lift of +0.050 (from 0.875 to 0.925). Per-category, the pattern-distilled loop closes most of the process-skill gap (F1 +0.191) and the technical-skill precision gap (P +0.063), with no soft-skill regression — soft skills were already at ceiling after E9. The exact-override upper bound is F1 0.951; the pattern-distilled approach captures 1 - (0.951 - 0.925) / (0.951 - 0.875) = 65.8% of the available lift while requiring only 7 patterns instead of 40 per-employee corrections, supporting the hypothesis that systematic biases generalise. Validity caveats: small reference set, synthetic overrides (engineered to embed the seven patterns we then re-discover), and the 'principal' pattern would not generalise to a workforce with different role distributions."
+}
